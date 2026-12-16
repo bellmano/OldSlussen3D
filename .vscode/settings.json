@@ -1,0 +1,9 @@
+{
+  "git.autofetch": true,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "sonarlint.connectedMode.project": {
+    "connectionId": "bellmano",
+    "projectKey": "bellmano_OldSlussen3D"
+  }
+}

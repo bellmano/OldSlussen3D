@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Gamla Slussen</title>
+    <meta name="description" content="Utforska gamla Slussen i Stockholm före och under ombyggnaden. En digital stadsvandring i 66 panoraman från 2014-2016.">
+    <meta name="theme-color" content="#10232b">
+
+    <link rel="icon" href="img/graphics/favicon.svg">
+    <link rel="stylesheet" href="src/style.css">
+    <script type="module" src="src/script.js"></script>
+</head>
+
+<body>
+    <main id="stage">
+        <canvas id="view" aria-label="Panorama, dra för att se dig omkring"></canvas>
+        <div id="ways"></div>
+        <div id="status" role="status">Läser in Slussen…</div>
+        <noscript>Slå på JavaScript för att se panoramabilderna.</noscript>
+    </main>
+
+    <header>
+        <nav class="glass" aria-label="Huvudmeny">
+            <button id="all" title="Platser (B)" data-icon="grid"><span>Platser</span></button>
+            <button id="map" title="Karta (M)" data-icon="map"><span>Karta</span></button>
+            <button id="more" title="Meny" data-icon="menu" popovertarget="options"></button>
+
+            <div id="options" class="glass" popover>
+                <button id="archive" title="Fotoarkiv" data-icon="photo">Fotoarkiv</button>
+                <button id="info" title="Om och hjälp (I)" data-icon="info">Om och hjälp</button>
+                <hr>
+                <button id="full" data-icon="full" title="Helskärm (F)">Helskärm</button>
+                <button id="hide" data-icon="hide" title="Dölj menyerna (H)">Dölj menyerna</button>
+            </div>
+        </nav>
+    </header>
+
+    <footer>
+        <div class="heading glass" aria-live="polite">
+            <h1 id="name">Gamla Slussen</h1>
+            <span id="year"></span>
+        </div>
+    </footer>
+
+    <button class="glass" id="show" data-icon="eye" title="Visa menyerna (H)"></button>
+
+    <dialog id="panel" aria-labelledby="dialogTitle">
+        <div class="panelHead">
+            <h2 id="dialogTitle"></h2>
+            <button id="close" title="Stäng (Esc)" data-icon="close"></button>
+        </div>
+        <div id="content"></div>
+    </dialog>
+</body>
+</html>

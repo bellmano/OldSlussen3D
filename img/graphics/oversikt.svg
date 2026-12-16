@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 115 1430 1350">
+ <title>Gamla Slussen, schematisk översikt med norr uppåt</title>
+ <defs>
+  <pattern id="water" width="70" height="28" patternUnits="userSpaceOnUse"><path d="M5 8h31M43 22h19" stroke="#90d5d9" stroke-opacity=".15" stroke-width="2"/></pattern>
+  <path id="road" d="M900 1490L746 982Q731 909 642 837Q558 766 614 654L708 500 894 54M1454 30L1130 563Q1033 737 999 1065L993 1485M43 1014L801 826Q1002 777 924 641Q850 534 729 697L586 920M385 961L367 760Q357 645 515 634Q615 621 636 789M616 850Q449 941 414 811Q391 716 467 687Q529 660 600 704M746 1017Q804 1108 889 1118Q969 1096 959 983Q936 918 848 936L576 1004M548 924Q658 958 650 1090Q663 1195 544 1223L93 1337M45 1172L424 1083Q516 1054 550 992Q603 915 735 891L1011 820M95 1336L141 1515M176 1540L99 1068M1585 1182L1225 970Q1048 858 1217 630M1000 1260L1074 1375 1533 1480"/>
+ </defs>
+ <rect x="0" y="0" width="1700" height="1600" fill="#204958"/><rect width="1700" height="1600" fill="url(#water)"/>
+ <g fill="#e1dfce" stroke="#b6baaf" stroke-width="4">
+  <path d="M312 0H1530L1353 110 1245 326 1302 352 1222 525 1142 484 722 308 662 283 742 98Z"/>
+  <path d="M0 384L529 498Q601 530 637 371L1274 629Q1200 801 1326 896L1550 1067 1690 1190 1690 1660H0Z"/>
+  <path d="M714 294l485 205-17 42-485-205Z"/>
+ </g>
+ <path fill="#8da885" d="M236 453L521 514 485 595 242 656 90 539Z"/>
+ <g fill="#b9b9ae" stroke="#a8a99d" stroke-width="3">
+  <path d="M783 114l107-98 352 91-50 86ZM124 944l124-36-54 165-79 14ZM158 1105l96-21-46 172-105 27ZM284 1332l162-44 56 160-246 30ZM850 1330L1430 1443 1460 1540 809 1536Z"/>
+  <path d="M302 1026l172-37 34 134-167 36Z"/>
+  <path d="M857 1240l140 62-1 48-130-42ZM554 1180l-30-137 61-16 35 135Z"/>
+ </g>
+ <g fill="#f3f1e4" stroke="#9fa79f" stroke-width="4">
+  <path d="M653 434L771 160 912 222 795 495ZM1019 584L1148 323 1285 386 1151 641Z"/>
+ </g>
+ <g fill="none" stroke-linejoin="round">
+  <path d="M56 565Q523 584 728 675L1107 830 1538 1080" stroke="#889b9c" stroke-width="31" stroke-dasharray="14 4"/>
+  <use href="#road" stroke="#b2b5a9" stroke-width="59"/>
+  <use href="#road" stroke="#f9f7eb" stroke-width="50"/>
+  <use href="#road" stroke="#c3c0ad" stroke-width="2" stroke-dasharray="14 14"/>
+  <path d="M1540 1460Q1020 1204 782 1183M619 1482Q556 1060 72 451" stroke="#a3a99f" stroke-width="23" stroke-dasharray="4 10"/>
+  <path d="M1540 1460Q1020 1204 782 1183M619 1482Q556 1060 72 451" stroke="#94a199" stroke-width="5"/>
+  <path d="M529 611L660 1030 725 1239" stroke="#d7a338" stroke-width="22"/>
+  <path d="M859 684Q773 727 805 854L854 989 937 1213M802 826L935 897" stroke="#639eb9" stroke-width="22"/>
+  <path d="M951 1206L1105 1248" stroke="#646d67" stroke-width="7"/>
+ </g>
+ <ellipse cx="517" cy="807" rx="66" ry="81" transform="rotate(-27 517 807)" fill="#b9b9ac" stroke="#9c9e8e" stroke-width="5"/>
+ <circle cx="830" cy="754" r="52" fill="#e9e9d9" stroke="#858f8b" stroke-width="4"/>
+ <g font-family="Arial,sans-serif" font-size="32" fill="#344c4b" text-anchor="middle" font-weight="bold" paint-order="stroke" stroke="#eeecdc" stroke-width="8" stroke-linejoin="round">
+  <text x="1008" y="188" transform="rotate(22 1008 188)">GAMLA STAN</text>
+  <text x="1000" y="305" transform="rotate(23 1000 305)" font-size="26">Karl Johans torg</text>
+  <text x="913" y="454" transform="rotate(23 913 454)" font-size="28">Karl Johansslussen</text>
+  <text x="470" y="942" transform="rotate(-15 470 942)">Kolingsborg</text>
+  <text x="370" y="1081" font-size="26">Södermalmstorg</text>
+  <text x="520" y="1405">Ryssgården</text>
+  <text x="1273" y="1357" transform="rotate(21 1273 1357)">Saltsjöbanan</text>
+  <text x="1236" y="1155" transform="rotate(28 1236 1155)" font-size="26">Stadsgårdsleden</text>
+  <text x="1022" y="1005" transform="rotate(-81 1022 1005)" font-size="24">Östra Slussgatan</text>
+  <text x="1275" y="1424" font-size="26">Katarinahuset</text>
+  <text x="585" y="1119" transform="rotate(73 585 1119)" font-size="29" fill="#915c00">Gula gången</text>
+  <text x="752" y="840" transform="rotate(74 752 840)" font-size="28" fill="#226180">Blå Bodarna</text>
+  <text x="180" y="850" transform="rotate(-75 180 850)" font-size="24">Söder Mälarstrand</text>
+ </g>
+ <g fill="#cfedf0" font-family="Georgia,serif" font-size="48" font-style="italic" text-anchor="middle">
+  <text x="378" y="340">Mälaren</text><text x="1376" y="746">Saltsjön</text>
+ </g>
+ <g transform="translate(190 213)" fill="#fff6d8"><path d="M0-50L22 24 0 9-22 24Z"/><text y="61" font-size="30" font-family="Arial" font-weight="bold" text-anchor="middle">N</text></g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "name": "oldslussen3d",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Panorama viewer website made with old pictures from old Slussen in Stockholm",
+  "scripts": {
+    "dev": "vite --open",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "start": "npm run dev",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@vitest/coverage-istanbul": "^5.1.2",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
