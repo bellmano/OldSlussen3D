@@ -101,9 +101,6 @@ footer {
   display: flex;
   align-items: center;
 }
-.panelHead {
-  justify-content: space-between;
-}
 header {
   --top: max(18px, env(safe-area-inset-top), 3.7vh);
   top: var(--top);
@@ -213,7 +210,8 @@ footer {
   border-radius: 16px;
 }
 h2 {
-  font-family: Barlow;
+  font-family: Barlow, sans-serif;
+  font-size: 36px;
   margin: 0;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -338,14 +336,12 @@ dialog::backdrop {
 }
 .panelHead {
   position: sticky;
+  justify-content: space-between;
   top: 0;
   z-index: 2;
   background: #10232d;
   padding: 18px 26px;
   border-bottom: 1px solid #ffffff20;
-}
-h2 {
-  font-size: 36px;
 }
 #close {
   flex: none;
@@ -385,7 +381,10 @@ input,
   color: #fff;
   border-radius: 9px;
   padding: 10px 14px;
-  font: 600 14px DM;
+  font:
+    600 14px DM,
+    Arial,
+    sans-serif;
   max-width: 100%;
 }
 .chip.active,
@@ -559,18 +558,21 @@ input {
   gap: 21px;
 }
 .mapScroll {
+  scrollbar-width: thin;
   overflow: auto;
   max-height: calc(90dvh - 135px);
   border-radius: 11px;
   scrollbar-color: #608693 #10232d;
 }
 .mapBase {
+  aspect-ratio: 1430/1350;
   width: 100%;
   min-width: 630px;
   position: relative;
   isolation: isolate;
 }
 .mapBase img {
+  height: 100%;
   width: 100%;
   display: block;
 }
@@ -706,15 +708,6 @@ input {
     font-size: 12px;
     padding: 7px;
   }
-}
-.mapBase {
-  aspect-ratio: 1430/1350;
-}
-.mapBase img {
-  height: 100%;
-}
-.mapScroll {
-  scrollbar-width: thin;
 }
 @media (min-width: 851px) {
   .mapLayout {

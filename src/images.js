@@ -1,22 +1,40 @@
 import { panoramaPath } from "./imagePaths.js";
 import fs from "node:fs";
 import sharp from "sharp";
-import { resolve } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { routes } from "../database/routes.js";
 import views from "../database/views.json" with { type: "json" };
 
-// Pass a directory of source JPEGs to generate missing panorama sizes.
-const input = process.argv[2] && resolve(process.argv[2]);
+// Keep source JPEGs outside the repository. CLI arguments never supply paths.
+const input = fileURLToPath(
+  new URL("../../OldSlussen3D-originals", import.meta.url),
+);
+const args = process.argv.slice(2);
+if (args.length > 1 || (args.length === 1 && args[0] !== "--originals")) {
+  throw new Error("Usage: node src/images.js [--originals]");
+}
+
+function sourceImages() {
+  const folder = fs.lstatSync(input, { throwIfNoEntry: false });
+  if (!folder?.isDirectory() || folder.isSymbolicLink()) {
+    throw new Error("Expected a regular directory: " + input);
+  }
+  return fs
+    .readdirSync(input, { withFileTypes: true })
+    .filter(
+      (entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".jpg"),
+    );
+}
+
+const originals = args.length ? sourceImages() : [];
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 for (const size of [8192, 4096, 1536, "thumbnails"])
   fs.mkdirSync("img/panoramas/" + size, { recursive: true });
-const original = input
-  ? fs.readdirSync(input).filter((n) => /^sw\d+.*\.jpg$/i.test(n))
-  : [];
-for (const name of original) {
-  const id = name.match(/^sw(\d+[ab]?)/i)[1];
-  if (!Object.hasOwn(views, id)) continue;
+
+for (const { name } of originals) {
+  const id = /^sw(\d{3}[ab]?)(?!\d)/i.exec(name)?.[1]?.toLowerCase();
+  if (!id || !Object.hasOwn(views, id)) continue;
   for (const [w, q] of [
     [8192, 91],
     [4096, 87],
@@ -24,7 +42,7 @@ for (const name of original) {
   ]) {
     const file = panoramaPath(id, w);
     if (fs.existsSync(file)) continue;
-    await sharp(w === 8192 ? input + "/" + name : panoramaPath(id, 8192), {
+    await sharp(w === 8192 ? join(input, name) : panoramaPath(id, 8192), {
       limitInputPixels: false,
     })
       .resize(w, w / 2, { fit: "fill" })
@@ -36,12 +54,11 @@ for (const name of original) {
 
 const records = routes.flatMap(([, group]) => group);
 if (records.length !== 66)
-  throw Error("Fel antal panoraman: " + records.length);
+  throw new Error("Fel antal panoraman: " + records.length);
 const tau = 2 * Math.PI;
-for (const [n, title, start] of records) {
+for (const [n, , start] of records) {
   const id = String(n).padStart(3, "0");
-  const v = views[id];
-  if (!v) throw Error(id);
+  if (!Object.hasOwn(views, id)) throw new Error(id);
   const {
     data,
     info: { width: w, height: h },
