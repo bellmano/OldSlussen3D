@@ -96,11 +96,23 @@ function order() {
 function visibleAngle() {
   return Math.atan(viewSize());
 }
+function arrowTip(outside, gap, to) {
+  if (outside) return "Vrid vyn";
+  const parts = [];
+  if (gap) parts.push("Bildhopp");
+  if (scene.year !== to.year) parts.push("Till " + to.year);
+  return parts.join(" · ");
+}
+function arrowStep(width, height) {
+  if (height < 520) return 40;
+  return width < 600 ? 94 : 83;
+}
 function positionArrows() {
   const used = [],
     width = innerWidth,
     height = innerHeight;
   const half = visibleAngle();
+  const step = arrowStep(width, height);
   const footer = document.querySelector("footer").getBoundingClientRect().top;
   const base = clamp(
     height * 0.704 + (Math.tan(pitch) * width) / (2 * viewSize()),
@@ -116,7 +128,6 @@ function positionArrows() {
     const at = outside ? Math.sign(diff) : Math.tan(diff) / viewSize();
     let x = width * (0.5 + clamp(0.5 * at, -0.38, 0.38)),
       y = base - 18 * (1 - Math.abs(at));
-    const step = height < 520 ? 40 : width < 600 ? 94 : 83;
     while (
       used.some(
         (p) =>
@@ -134,11 +145,7 @@ function positionArrows() {
     btn.style.top = y + "px";
     btn.classList.toggle("best", i === 0);
     btn.classList.toggle("turn", outside);
-    const tip = outside
-      ? "Vrid vyn"
-      : [gap ? "Bildhopp" : "", scene.year !== to.year ? "Till " + to.year : ""]
-          .filter(Boolean)
-          .join(" · ");
+    const tip = arrowTip(outside, gap, to);
     const note = btn.querySelector("em");
     if (note.textContent !== tip) note.textContent = tip;
     note.hidden = !tip;
@@ -180,7 +187,7 @@ function select(target, orientation = null) {
   scene = target;
   $("name").textContent = scene.title;
   $("year").textContent = scene.year;
-  document.title = scene.title + " – Gamla Slussen";
+  document.title = scene.title + " - Gamla Slussen";
   canvas.setAttribute(
     "aria-label",
     scene.title + ". Dra för att se dig omkring.",
@@ -300,7 +307,8 @@ function showMap() {
 }
 function archiveViewer(local = false) {
   openPanel("Fotoarkiv 2014");
-  const related = archive.filter((a) => a.related.includes(parseInt(scene.id)));
+  const sceneNumber = Number.parseInt(scene.id, 10);
+  const related = archive.filter((a) => a.related.includes(sceneNumber));
   const records = local && related.length ? related : archive;
   content.innerHTML =
     '<div class="actions"></div><p>Fotografier av Holger Ellgaard från oktober till december 2014. Relaterade bilder visar samma område eller motiv från andra vinklar.</p><div class="tiles"></div>';
@@ -359,7 +367,7 @@ function archiveViewer(local = false) {
   }
 }
 function info() {
-  openPanel("Om Gamla Slussen");
+  openPanel("Om Gamla Slussen 3D");
   content.innerHTML = `<h3>Så hittar du runt</h3>
  <p>Dra för att se dig omkring. Tryck på en pil i bilden för att gå vidare. En streckad pil vrider först vyn. Zooma med mushjulet eller två fingrar.</p>
  <h3>Om bilderna</h3>
@@ -370,15 +378,19 @@ function info() {
  <h3>Källor och upphov</h3>
  <p>Panoraman och mätningar från Stockholms stad, <a target="_blank" rel="noopener" href="https://digitalastadsmuseet.stockholm.se/fotoweb/archives/5031-F%C3%B6r-utvecklare-Slussen-i-3D/">Digitala Stadsmuseet, Slussen i 3D</a>. Läs mer om platsen i <a href="https://stockholmskallan.stockholm.se/post/6567" target="_blank" rel="noopener">Slussen – 1935 års anläggning</a> av Mari Lorentzi och Per Olgarsson, Stockholms stadsmuseum 2005.</p>
  <p>Stillbilder av Holger Ellgaard via Wikimedia Commons, CC BY-SA 4.0. Varje bild har en egen källänk i fotoarkivet.</p>
- <p>Gamla Slussen är ett fristående projekt.</p>`;
+ <p>Gamla Slussen 3D är ett fristående projekt.</p>`;
 }
 function full() {
+  const unavailable = () =>
+    notice("Helskärm är inte tillgängligt i webbläsaren.");
+  if (!document.fullscreenEnabled) {
+    unavailable();
+    return;
+  }
   const action = document.fullscreenElement
     ? document.exitFullscreen()
-    : document.documentElement.requestFullscreen?.();
-  if (action)
-    action.catch(() => notice("Helskärm är inte tillgängligt i webbläsaren."));
-  else notice("Helskärm är inte tillgängligt i webbläsaren.");
+    : document.documentElement.requestFullscreen();
+  action.catch(unavailable);
 }
 function hide() {
   document.body.classList.toggle("clean");
