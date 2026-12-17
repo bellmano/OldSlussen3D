@@ -56,20 +56,24 @@ test("The map shows 24 scan-based positions and 38 estimated positions", () => {
     expect(y).toBeLessThanOrEqual(1465);
   }
 });
-test.each(scenes.map((s) => s.id))(
-  "SW%s has the expected dimensions in all four image sizes",
-  async (id) => {
+test("All panoramas have the expected dimensions in all four image sizes", async () => {
+  for (const { id } of scenes) {
     for (const [folder, width, height] of [
       ["thumbnails", 400, 236],
       [1536, 1536, 768],
       [4096, 4096, 2048],
       [8192, 8192, 4096],
     ]) {
-      const image = await sharp(panoramaPath(id, folder)).metadata();
-      expect(image).toMatchObject({ width, height, format: "jpeg" });
+      const path = panoramaPath(id, folder);
+      const image = await sharp(path).metadata();
+      expect(image, path).toMatchObject({
+        width,
+        height,
+        format: "jpeg",
+      });
     }
-  },
-);
+  }
+});
 test("The archive contains 16 unique photos with thumbnails", async () => {
   expect(archive).toHaveLength(16);
   expect(new Set(archive.map((item) => item.id)).size).toBe(16);
