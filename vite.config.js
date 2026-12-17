@@ -5,7 +5,7 @@ import archive from "./database/archive.json" with { type: "json" };
 import views from "./database/views.json" with { type: "json" };
 import { archivePath, panoramaPath } from "./src/imagePaths.js";
 
-const localFolders = ["**/.local/**", "**/assets/**"];
+const privateFiles = ["**/.local/**", "**/*.{las,laz,zip}"];
 const fontLicenses = ["Barlow-LICENSE.txt", "DM-Sans-LICENSE.txt"];
 
 // Vite cannot discover image URLs that the viewer constructs at runtime.
@@ -42,17 +42,9 @@ export default defineConfig({
   appType: "mpa",
   server: {
     host: "127.0.0.1",
-    watch: { ignored: localFolders },
+    watch: { ignored: privateFiles },
     fs: {
-      // Keep Vite's default exclusions alongside the local source archives.
-      deny: [
-        ".env",
-        ".env.*",
-        "*.{crt,pem}",
-        "**/.git/**",
-        ...localFolders,
-        "**/*.{las,laz,zip}",
-      ],
+      deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", ...privateFiles],
     },
   },
   plugins: [copyViewerAssets],

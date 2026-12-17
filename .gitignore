@@ -1,6 +1,7 @@
 # Local sources and working files
 *.las
 *.laz
+*.zip
 .env
 .env.*
 

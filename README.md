@@ -8,6 +8,12 @@ Start with the view across the water towards Gamla stan, follow the arrows into 
 
 The viewer renders the panoramas in your browser using JavaScript and WebGL. The interface and place names are in Swedish. The years shown (2014–2016) come from file modification dates and may differ from the dates the photographs were taken.
 
+The original panoramas and laser scans come from the City of Stockholm's [Slussen i 3D collection at Digitala Stadsmuseet](https://digitalastadsmuseet.stockholm.se/fotoweb/archives/5031-F%C3%B6r-utvecklare-Slussen-i-3D/).
+
+- `Scan_positioner_panorama.zip` contains the source images for the panoramic views.
+- `Slussen_las.zip` contains laser scans in LAS format.
+- `Slussen_subsampled_100M_pts.zip` contains a subsampled point cloud.
+
 ## :sparkles: Features
 
 - Explore 66 panoramas across nine routes and browse 16 archival photographs.
@@ -16,7 +22,7 @@ The viewer renders the panoramas in your browser using JavaScript and WebGL. The
 
 ## :test_tube: Local Development and Testing
 
-The repository includes all web-ready images in [img/](img/). You can run the site without downloading the original ZIP archives.
+The repository includes all web-ready images in [img/](img/). You can run and build the site without downloading the original ZIP archives.
 
 1. Install the dependencies.
 
@@ -46,7 +52,7 @@ Open `coverage/index.html` to inspect coverage by file. The SonarCloud workflow 
 
 ## :heart: Acknowledgments
 
-- **City of Stockholm** — panoramas and laser scans from [Digitala Stadsmuseet, Slussen i 3D](https://digitalastadsmuseet.stockholm.se/fotoweb/archives/5031-F%C3%B6r-utvecklare-Slussen-i-3D/). See [assets/README.md](assets/README.md) for the source archives.
+- **City of Stockholm** — panoramas and laser scans from [Digitala Stadsmuseet, Slussen i 3D](https://digitalastadsmuseet.stockholm.se/fotoweb/archives/5031-F%C3%B6r-utvecklare-Slussen-i-3D/).
 - **Mari Lorentzi and Per Olgarsson** — [Slussen – 1935 års anläggning](https://stockholmskallan.stockholm.se/post/6567), Stockholm City Museum, 2005. The report provided plans and historical context for the map.
 - **Holger Ellgaard** — [16 photographs from Wikimedia Commons](database/archive.json), resized for the site and thumbnails under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Barlow Condensed and DM Sans** — [font licenses](src/font/).

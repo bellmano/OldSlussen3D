@@ -1,16 +1,18 @@
 import { panoramaPath } from "./imagePaths.js";
 import fs from "node:fs";
 import sharp from "sharp";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { routes } from "../database/routes.js";
 import views from "../database/views.json" with { type: "json" };
 
+// Pass a directory of source JPEGs to generate missing panorama sizes.
+const input = process.argv[2] && resolve(process.argv[2]);
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 for (const size of [8192, 4096, 1536, "thumbnails"])
   fs.mkdirSync("img/panoramas/" + size, { recursive: true });
-const input = ".local/unzipped";
-const original = fs.existsSync(input)
-  ? fs.readdirSync(input).filter((n) => /^sw.+jpg$/i.test(n))
+const original = input
+  ? fs.readdirSync(input).filter((n) => /^sw\d+.*\.jpg$/i.test(n))
   : [];
 for (const name of original) {
   const id = name.match(/^sw(\d+[ab]?)/i)[1];
