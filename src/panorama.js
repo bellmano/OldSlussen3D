@@ -1,4 +1,16 @@
 import { panoramaPath } from "./imagePaths.js";
+
+function preferredWidth(maxSize) {
+  if (maxSize < 4096) return 1536;
+  if (
+    maxSize < 8192 ||
+    matchMedia("(pointer:coarse)").matches ||
+    navigator.connection?.saveData
+  )
+    return 4096;
+  return 8192;
+}
+
 export function createPanorama(canvas, refresh) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
   const flat = gl ? null : canvas.getContext("2d");
@@ -42,12 +54,12 @@ export function createPanorama(canvas, refresh) {
       gl.shaderSource(shader, src);
       gl.compileShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-        throw Error(gl.getShaderInfoLog(shader));
+        throw new Error(gl.getShaderInfoLog(shader));
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-      throw Error(gl.getProgramInfoLog(program));
+      throw new Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -73,15 +85,11 @@ export function createPanorama(canvas, refresh) {
     controller?.abort();
     controller = new AbortController();
     const { signal } = controller;
-    const large =
-      maxSize >= 8192 &&
-      !matchMedia("(pointer:coarse)").matches &&
-      !navigator.connection?.saveData;
-    const quality = maxSize < 4096 ? 1536 : large ? 8192 : 4096;
+    const quality = preferredWidth(maxSize);
     async function level(width) {
       const file = panoramaPath(scene.id, width);
       const r = await fetch(file, { signal });
-      if (!r.ok) throw Error("Kunde inte läsa " + file);
+      if (!r.ok) throw new Error("Kunde inte läsa " + file);
       const bytes = await r.blob();
       if (token !== request) return;
       const img = await createImageBitmap(bytes);
@@ -111,7 +119,7 @@ export function createPanorama(canvas, refresh) {
         gl.generateMipmap(gl.TEXTURE_2D);
         if (gl.getError() !== gl.NO_ERROR) {
           free(item);
-          throw Error("Kunde inte visa bilden i full upplösning.");
+          throw new Error("Kunde inte visa bilden i full upplösning.");
         }
       }
       if (current?.scene === scene) free(current);
@@ -130,7 +138,7 @@ export function createPanorama(canvas, refresh) {
         try {
           await level(quality);
         } catch (e) {
-          if (token === request && large) await level(4096);
+          if (token === request && quality === 8192) await level(4096);
           else throw e;
         }
       }
