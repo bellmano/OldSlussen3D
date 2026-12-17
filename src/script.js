@@ -315,7 +315,7 @@ function archiveViewer(local = false) {
   if (related.length) {
     const showAll = button(
       "Alla 16 bilder",
-      () => archiveViewer(false),
+      () => archiveViewer(),
       local ? "" : "active",
     );
     const near = button(
