@@ -378,7 +378,7 @@ function info() {
  <h3>Källor och upphov</h3>
  <p>Panoraman och mätningar från Stockholms stad, <a target="_blank" rel="noopener" href="https://digitalastadsmuseet.stockholm.se/fotoweb/archives/5031-F%C3%B6r-utvecklare-Slussen-i-3D/">Digitala Stadsmuseet, Slussen i 3D</a>. Läs mer om platsen i <a href="https://stockholmskallan.stockholm.se/post/6567" target="_blank" rel="noopener">Slussen – 1935 års anläggning</a> av Mari Lorentzi och Per Olgarsson, Stockholms stadsmuseum 2005.</p>
  <p>Stillbilder av Holger Ellgaard via Wikimedia Commons, CC BY-SA 4.0. Varje bild har en egen källänk i fotoarkivet.</p>
- <p>Gamla Slussen 3D är ett fristående projekt.</p>`;
+ <p>Gamla Slussen 3D är ett fristående projekt som är skapat av Mattias Mälman.</p>`;
 }
 function full() {
   const unavailable = () =>
