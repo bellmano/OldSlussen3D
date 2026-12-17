@@ -4,11 +4,11 @@ import { panoramaPath } from "./imagePaths.js";
 // Skanningssystemets lokala axlar passas ungefärligt mot Kolingsborg,
 // Blå Bodarnas tak och Slussenterrassens kant vid slusskanalen.
 const levels = ["Gatuplan", "Gångar och terrass", "Kajer och station"];
-const upper = [11, 12, 13, 14, 15, 16, 17, 18, 19, 35, 43, 44, 45, 46];
-const middle = [
+const upper = new Set([11, 12, 13, 14, 15, 16, 17, 18, 19, 35, 43, 44, 45, 46]);
+const middle = new Set([
   1, 2, 3, 4, 5, 6, 20, 21, 22, 23, 24, 25, 31, 32, 33, 34, 36, 37, 38, 39, 47,
   48, 49,
-];
+]);
 const sketch = {
   31: [809, 834],
   32: [895, 875],
@@ -56,7 +56,10 @@ export function mapPosition(s) {
 }
 export function mapLevel(s) {
   if (!mapPosition(s)) return -1;
-  return upper.includes(+s.id) ? 0 : middle.includes(+s.id) ? 1 : 2;
+  const id = Number(s.id);
+  if (upper.has(id)) return 0;
+  if (middle.has(id)) return 1;
+  return 2;
 }
 export function renderMap({
   scene,
