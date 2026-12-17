@@ -1,5 +1,13 @@
 # :cityscape: Gamla Slussen
 
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=coverage)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=security_rating)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=sqale_rating)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=reliability_rating)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=bugs)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=vulnerabilities)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=code_smells)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
+
 Explore Stockholm’s old Slussen through 66 linked panoramas from the City of Stockholm.
 
 ## :scroll: Introduction
