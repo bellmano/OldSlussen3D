@@ -1,4 +1,4 @@
-# :cityscape: Gamla Slussen
+# :cityscape: Gamla Slussen 3D
 
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=coverage)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=bellmano_OldSlussen3D&metric=security_rating)](https://sonarcloud.io/summary/overall?id=bellmano_OldSlussen3D)
