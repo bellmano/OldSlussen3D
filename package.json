@@ -2,7 +2,7 @@
   "name": "oldslussen3d",
   "version": "1.0.0",
   "type": "module",
-  "description": "Panorama viewer website made with old pictures from old Slussen in Stockholm",
+  "description": "Panorama viewer website made with pictures from old Slussen in Stockholm",
   "scripts": {
     "dev": "vite --open",
     "test": "vitest run",
