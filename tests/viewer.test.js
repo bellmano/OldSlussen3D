@@ -15,6 +15,7 @@ const key = (code, options = {}) =>
   );
 const draw = vi.fn();
 const load = vi.fn();
+const preload = vi.fn();
 const start = () => import("../src/script.js");
 function go(hash) {
   history.replaceState(null, "", "#" + hash);
@@ -31,7 +32,10 @@ function resize(width, height) {
 beforeEach(() => {
   vi.resetModules();
   vi.useFakeTimers();
-  const { window } = new JSDOM(html, { url: "https://gamlaslussen.se/" });
+  const { window } = new JSDOM(html, {
+    url: "https://gamlaslussen.se/",
+    pretendToBeVisual: true,
+  });
   for (const name of [
     "window",
     "document",
@@ -54,7 +58,7 @@ beforeEach(() => {
   get("#options").hidePopover = vi.fn();
   get("#view").setPointerCapture = vi.fn();
   load.mockImplementation((_, ready) => ready());
-  createPanorama.mockReturnValue({ draw, load });
+  createPanorama.mockReturnValue({ draw, load, preload });
 });
 afterEach(() => {
   window.close();
@@ -62,6 +66,19 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.resetAllMocks();
+});
+
+test("Only the preferred exit of the settled panorama is preloaded", async () => {
+  await start();
+  go("013");
+  go("011");
+  vi.advanceTimersByTime(350);
+  expect(preload).toHaveBeenCalledOnce();
+  expect(preload.mock.calls[0][0].id).toBe("003");
+  go("013");
+  click("#map");
+  vi.advanceTimersByTime(350);
+  expect(preload).toHaveBeenCalledOnce();
 });
 
 test("Place search combines route, year and text and opens the selected view", async () => {
