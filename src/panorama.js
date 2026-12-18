@@ -11,6 +11,12 @@ function preferredWidth(maxSize) {
   return 8192;
 }
 
+async function fetchImage(file, signal, priority) {
+  const response = await fetch(file, { signal, priority });
+  if (!response.ok) throw new Error("Kunde inte läsa " + file);
+  return response.blob();
+}
+
 export function createPanorama(canvas, refresh) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
   const flat = gl ? null : canvas.getContext("2d");
@@ -74,23 +80,42 @@ export function createPanorama(canvas, refresh) {
     previous,
     start = 0,
     request = 0,
-    controller;
+    controller,
+    preview;
   function free(o) {
     if (!o) return;
     if (gl) gl.deleteTexture(o.texture);
     else o.img.close();
   }
+  // Keep only the compressed preview. Decode it if the visitor takes this exit.
+  function preload(scene) {
+    const connection = navigator.connection;
+    if (
+      connection?.saveData ||
+      ["slow-2g", "2g"].includes(connection?.effectiveType)
+    )
+      return;
+    const pending = new AbortController();
+    const file = panoramaPath(scene.id, 1536);
+    preview = {
+      scene,
+      controller: pending,
+      bytes: fetchImage(file, pending.signal, "low").catch(() => null),
+    };
+  }
   async function load(scene, ready, failed) {
     const token = ++request;
     controller?.abort();
-    controller = new AbortController();
+    const cached = preview?.scene === scene ? preview : null;
+    if (!cached) preview?.controller.abort();
+    preview = null;
+    controller = cached?.controller ?? new AbortController();
     const { signal } = controller;
     const quality = preferredWidth(maxSize);
-    async function level(width) {
+    async function level(width, pending) {
       const file = panoramaPath(scene.id, width);
-      const r = await fetch(file, { signal });
-      if (!r.ok) throw new Error("Kunde inte läsa " + file);
-      const bytes = await r.blob();
+      const cachedBytes = pending && (await pending);
+      const bytes = cachedBytes ?? (await fetchImage(file, signal, "high"));
       if (token !== request) return;
       const img = await createImageBitmap(bytes);
       if (token !== request) {
@@ -133,7 +158,7 @@ export function createPanorama(canvas, refresh) {
       refresh();
     }
     try {
-      await level(1536);
+      await level(1536, cached?.bytes);
       if (quality !== 1536 && token === request) {
         try {
           await level(quality);
@@ -221,5 +246,5 @@ export function createPanorama(canvas, refresh) {
     current.last = view;
     paint(current, view.yaw, view.pitch, view.scale, t * t * (3 - 2 * t));
   }
-  return { load, draw };
+  return { load, draw, preload };
 }

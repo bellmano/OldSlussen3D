@@ -72,6 +72,39 @@ function viewer(gl, flat) {
   );
 }
 
+test("An in-flight preview is shared with the click and full resolution still loads", async () => {
+  const panorama = viewer(webgl(8192));
+  const pending = Promise.withResolvers();
+  fetch.mockReturnValueOnce(pending.promise);
+  panorama.preload(next);
+  expect(fetch.mock.calls[0][1].priority).toBe("low");
+  const loading = panorama.load(next, ready, failed);
+  pending.resolve(response());
+  await loading;
+  expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+    "img/panoramas/1536/sw013.jpg",
+    "img/panoramas/8192/sw013.jpg",
+  ]);
+  expect(ready).toHaveBeenCalledTimes(2);
+});
+
+test("Unused previews are cancelled, failures retry on demand and data saver skips preloading", async () => {
+  const panorama = viewer(webgl(2048));
+  panorama.preload(first);
+  await panorama.load(next, ready, failed);
+  expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
+  fetch.mockRejectedValueOnce(new Error("offline"));
+  panorama.preload(first);
+  await panorama.load(first, ready, failed);
+  expect(ready).toHaveBeenCalledTimes(2);
+  expect(failed).not.toHaveBeenCalled();
+  vi.stubGlobal("navigator", { connection: { saveData: true } });
+  panorama.preload(next);
+  vi.stubGlobal("navigator", { connection: { effectiveType: "2g" } });
+  panorama.preload(next);
+  expect(fetch).toHaveBeenCalledTimes(4);
+});
+
 test("Shader compilation and linking failures include the driver message", () => {
   const gl = webgl(8192);
   gl.getProgramParameter = () => false;

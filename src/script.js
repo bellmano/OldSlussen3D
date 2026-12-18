@@ -44,6 +44,7 @@ let scene,
   loaded = false,
   actions = [],
   pending = 0,
+  preloadTimer,
   noticeTimer;
 function notice(message, ms = 2700) {
   clearTimeout(noticeTimer);
@@ -182,7 +183,13 @@ function advance(link) {
   }
   select(link.to, arrival(scene, link.to));
 }
+function preloadExit() {
+  const [exit] = order();
+  if (!exit.btn.hidden && !panel.open && !document.hidden)
+    viewer.preload(exit.to);
+}
 function select(target, orientation = null) {
+  clearTimeout(preloadTimer);
   if (panel.open) panel.close();
   scene = target;
   $("name").textContent = scene.title;
@@ -224,7 +231,10 @@ function select(target, orientation = null) {
   viewer.load(
     scene,
     () => {
-      if (!loaded) notice("");
+      if (!loaded) {
+        notice("");
+        preloadTimer = setTimeout(preloadExit, 350);
+      }
       loaded = true;
       refresh();
     },
