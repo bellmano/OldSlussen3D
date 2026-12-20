@@ -38,7 +38,6 @@ const copyViewerAssets = {
 
 export default defineConfig({
   base: "./",
-  publicDir: false,
   appType: "mpa",
   server: {
     host: "127.0.0.1",
