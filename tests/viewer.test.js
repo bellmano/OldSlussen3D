@@ -33,7 +33,7 @@ beforeEach(() => {
   vi.resetModules();
   vi.useFakeTimers();
   const { window } = new JSDOM(html, {
-    url: "https://gamlaslussen.se/",
+    url: "https://gamlaslussen.se/#011",
     pretendToBeVisual: true,
   });
   for (const name of [
@@ -66,6 +66,41 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.resetAllMocks();
+});
+
+const positionKey = "oldslussen3d.lastScene";
+
+test("A visit without a link resumes even an excavation panorama", async () => {
+  history.replaceState(null, "", "/");
+  window.localStorage.setItem(positionKey, "030");
+  await start();
+  expect(location.hash).toBe("#030");
+});
+
+test("Direct links and navigation update the saved panorama", async () => {
+  window.localStorage.setItem(positionKey, "030");
+  await start();
+  expect(window.localStorage.getItem(positionKey)).toBe("011");
+  go("030");
+  expect(window.localStorage.getItem(positionKey)).toBe("030");
+});
+
+test("Random starts skip excavation scenes when storage is blocked", async () => {
+  vi.spyOn(window, "localStorage", "get").mockImplementation(() => {
+    throw new Error("blocked");
+  });
+  history.replaceState(null, "", "/");
+  const random = vi.spyOn(Math, "random").mockReturnValue(0);
+  await start();
+  const starts = new Set();
+  for (let i = 0; i < 62; i++) {
+    random.mockReturnValue((i + 0.5) / 62);
+    go("");
+    starts.add(location.hash);
+  }
+  expect(starts.size).toBe(62);
+  for (const hash of ["#026", "#028", "#029", "#030"])
+    expect(starts.has(hash)).toBe(false);
 });
 
 test("Only the preferred exit of the settled panorama is preloaded", async () => {

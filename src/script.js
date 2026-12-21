@@ -194,7 +194,7 @@ function select(target, orientation = null) {
   scene = target;
   $("name").textContent = scene.title;
   $("year").textContent = scene.year;
-  document.title = scene.title + " - Gamla Slussen";
+  document.title = scene.title + " - Gamla Slussen 3D";
   canvas.setAttribute(
     "aria-label",
     scene.title + ". Dra för att se dig omkring.",
@@ -233,6 +233,11 @@ function select(target, orientation = null) {
     () => {
       if (!loaded) {
         notice("");
+        try {
+          window.localStorage.setItem(positionKey, target.id);
+        } catch {
+          // Browsing still works when storage is blocked or full.
+        }
         preloadTimer = setTimeout(preloadExit, 350);
       }
       loaded = true;
@@ -251,9 +256,23 @@ function change(step) {
     scenes[(scenes.indexOf(scene) + step + scenes.length) % scenes.length],
   );
 }
+const positionKey = "oldslussen3d.lastScene";
+const startScenes = scenes.filter(
+  (s) => !["026", "028", "029", "030"].includes(s.id),
+);
+function savedScene() {
+  try {
+    return byId.get(window.localStorage.getItem(positionKey));
+  } catch {
+    return undefined;
+  }
+}
 function readHash() {
   const [n, ...values] = location.hash.slice(1).split(",");
-  const dest = byId.get(n) || scenes[0];
+  const dest =
+    byId.get(n) ||
+    savedScene() ||
+    startScenes[Math.floor(Math.random() * startScenes.length)];
   const [a, b, c] = values.map(Number);
   select(
     dest,
