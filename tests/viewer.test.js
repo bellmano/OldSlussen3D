@@ -75,12 +75,14 @@ test("A visit without a link resumes even an excavation panorama", async () => {
   window.localStorage.setItem(positionKey, "030");
   await start();
   expect(location.hash).toBe("#030");
+  expect(document.title).toBe("Gamla Slussen 3D");
 });
 
 test("Direct links and navigation update the saved panorama", async () => {
   window.localStorage.setItem(positionKey, "030");
   await start();
   expect(window.localStorage.getItem(positionKey)).toBe("011");
+  expect(document.title).toBe(get("#name").textContent + " - Gamla Slussen 3D");
   go("030");
   expect(window.localStorage.getItem(positionKey)).toBe("030");
 });
@@ -93,6 +95,8 @@ test("Random starts skip excavation scenes when storage is blocked", async () =>
   const random = vi.spyOn(Math, "random").mockReturnValue(0);
   await start();
   const starts = new Set();
+  expect(document.title).toBe("Gamla Slussen 3D");
+  expect(get("h1").textContent).toBe(document.title);
   for (let i = 0; i < 62; i++) {
     random.mockReturnValue((i + 0.5) / 62);
     go("");

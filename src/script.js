@@ -188,13 +188,14 @@ function preloadExit() {
   if (!exit.btn.hidden && !panel.open && !document.hidden)
     viewer.preload(exit.to);
 }
-function select(target, orientation = null) {
+const siteTitle = document.title;
+function select(target, orientation = null, showPlace = true) {
   clearTimeout(preloadTimer);
   if (panel.open) panel.close();
   scene = target;
   $("name").textContent = scene.title;
   $("year").textContent = scene.year;
-  document.title = scene.title + " - Gamla Slussen 3D";
+  document.title = showPlace ? scene.title + " - " + siteTitle : siteTitle;
   canvas.setAttribute(
     "aria-label",
     scene.title + ". Dra för att se dig omkring.",
@@ -269,8 +270,9 @@ function savedScene() {
 }
 function readHash() {
   const [n, ...values] = location.hash.slice(1).split(",");
+  const linkedScene = byId.get(n);
   const dest =
-    byId.get(n) ||
+    linkedScene ||
     savedScene() ||
     startScenes[Math.floor(Math.random() * startScenes.length)];
   const [a, b, c] = values.map(Number);
@@ -279,6 +281,7 @@ function readHash() {
     values.length === 3 && [a, b, c].every(Number.isFinite)
       ? { yaw: wrap(a), pitch: clamp(b, -1.5, 1.5), fov: clamp(c, 0.37, 1.85) }
       : null,
+    Boolean(linkedScene),
   );
 }
 function tile(s) {
