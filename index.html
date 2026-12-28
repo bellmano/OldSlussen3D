@@ -5,7 +5,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Gamla Slussen 3D</title>
-    <meta name="description" content="Utforska gamla Slussen i Stockholm före och under ombyggnaden. En digital stadsvandring 2014-2016.">
+    <meta name="description" content="Utforska gamla Slussen i Stockholm före och under ombyggnaden. Vandra genom 66 panoramabilder från 2014–2016 och besök Gula gången och Kolingsborg.">
+    <link rel="canonical" href="https://gamlaslussen.se/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="sv_SE">
+    <meta property="og:url" content="https://gamlaslussen.se/">
+    <meta property="og:title" content="Gamla Slussen 3D">
+    <meta property="og:description" content="Vandra genom gamla Slussen i Stockholm i 66 panoramabilder från 2014-2016.">
+    <meta property="og:image" content="https://gamlaslussen.se/img/example.png">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Gamla Slussen 3D",
+            "url": "https://gamlaslussen.se/",
+            "inLanguage": "sv"
+        }
+    </script>
     <meta name="theme-color" content="#10232b">
 
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
@@ -17,6 +33,10 @@
 
 <body>
     <main id="stage">
+        <div class="visually-hidden">
+            <h1>Gamla Slussen 3D</h1>
+            <p>Utforska gamla Slussen i Stockholm före och under ombyggnaden. Följ pilarna genom 66 panoramabilder från 2014–2016 eller välj en plats på kartan.</p>
+        </div>
         <canvas id="view" aria-label="Panorama, dra för att se dig omkring"></canvas>
         <div id="ways"></div>
         <output id="status">Läser in Slussen…</output>
@@ -55,7 +75,7 @@
 
     <footer>
         <div class="heading glass" aria-live="polite">
-            <h1 id="name">Gamla Slussen 3D</h1>
+            <span id="name">Gamla Slussen 3D</span>
             <span id="year"></span>
         </div>
     </footer>

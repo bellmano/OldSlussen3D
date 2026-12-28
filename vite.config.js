@@ -10,6 +10,7 @@ const fontLicenses = ["Barlow-LICENSE.txt", "DM-Sans-LICENSE.txt"];
 
 // Vite cannot discover image URLs that the viewer constructs at runtime.
 const images = [
+  "img/example.png",
   "img/graphics/oversikt.svg",
   ...Object.keys(views).flatMap((id) =>
     [1536, 4096, 8192, "thumbnails"].map((size) => panoramaPath(id, size)),
